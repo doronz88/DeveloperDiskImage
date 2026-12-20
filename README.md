@@ -52,6 +52,34 @@ releases:
 | `Image.dmg.cryptex_info` | -- | `Cryptex1,CryptexInfoPlist` |
 | `Image.dmg.root_hash` | -- | `Cryptex1,GenericVolume` |
 
+Those paths on `main` always hold the newest published build. Each published build also stays
+available at an immutable tag named after the iOS DDI's `ProductBuildVersion`, `ddi-<build>`, for
+example
+`https://raw.githubusercontent.com/doronz88/DeveloperDiskImage/ddi-27C47/PersonalizedImages/Xcode_iOS_DDI_Cryptex/Image.dmg`.
+pymobiledevice3 reads the tag of the build it was released for, so updating `main` does not change
+what a released version downloads (releases from before the tags existed read `main`). CI creates the tag when a new build is merged
+(`git tag -l 'ddi-*'` lists them); the builds published before that were tagged by hand:
+
+| Tag | Commit | Cryptex variant |
+|---|---|---|
+| `ddi-27C47` | `03e4af7` | yes |
+| `ddi-27B52` | `a9ae4c1` | yes |
+| `ddi-27A5228h` | `e2aaeac` | yes |
+| `ddi-27A5194q` | `b122caa` | no |
+| `ddi-17E5179g` | `4be0135` | no |
+| `ddi-17B5045g` | `4c78fd4` | no |
+| `ddi-17A324` | `697baed` | no |
+| `ddi-16E5121h` | `7de5fc3` | no |
+| `ddi-16B40` | `a47eb03` | no |
+| `ddi-16A242d` | `e802dda` | no |
+| `ddi-15F31c` | `2cfca05` | no |
+| `ddi-15A240d` | `f705492` | no |
+| `ddi-15A5160n` | `098ef29` | no |
+
+Every tag holds the Personalized variant under the fixed names above. Up to `ddi-27A5194q` its
+`BuildManifest.plist` still declares Apple's own paths, and the Cryptex variant was not published
+yet.
+
 Apple's own paths embed a build number (`022-22107-072.dmg`), so the published
 `BuildManifest.plist` is rewritten to declare the fixed names instead. Only `Info.Path` is
 adjusted -- the digests personalization depends on are untouched -- which keeps a downloaded
@@ -74,8 +102,8 @@ project (which would leave a stray `uv.lock` and `.venv` behind).
 It reads Xcode's bundle from `/Library/Developer` (falling back to attaching
 `CoreDevice/CandidateDDIs/<platform>_DDI.dmg` when no expanded copy exists), verifies every payload
 against the SHA-384 digests in the build manifest before publishing it, and removes stale files
-left over from a previous build. Remember to bump `LATEST_DDI_BUILD_ID` in pymobiledevice3 to match
-whatever build it reports.
+left over from a previous build. Once the update is merged and tagged, bump `LATEST_DDI_BUILD_ID`
+in pymobiledevice3 to the build it reports.
 
 # Python package
 
@@ -90,7 +118,8 @@ python3 -m pip install -U developer_disk_image
 
 Payloads are fetched from `raw.githubusercontent.com`, which is not subject to the REST API's
 60-requests-per-hour anonymous quota, so no GitHub token is needed. `create()` accepts a `ref`
-(branch, tag or commit) to read a revision other than `main`.
+(branch, tag or commit) to read a revision other than `main`, e.g. `ref='ddi-27C47'` for one
+specific build.
 
 ```python
 from developer_disk_image.repo import DeveloperDiskImageRepository

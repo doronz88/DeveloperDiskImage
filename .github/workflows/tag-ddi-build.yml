@@ -1,0 +1,29 @@
+# Tags each published iOS DDI build as `ddi-<ProductBuildVersion>`, so a consumer can keep reading
+# the build it expects after `main` has moved on to a newer one. A tag is created once, at the
+# first commit on `main` that publishes its build, and is never moved.
+
+name: Tag DDI build
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'PersonalizedImages/**' ]
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag the published build
+        run: |
+          build=$(python3 -c "import plistlib; print(plistlib.load(open('PersonalizedImages/Xcode_iOS_DDI_Personalized/BuildManifest.plist', 'rb'))['ProductBuildVersion'])")
+          if git ls-remote --exit-code --tags origin "refs/tags/ddi-$build"; then
+            echo "ddi-$build already exists, leaving it where it is"
+          else
+            git tag "ddi-$build"
+            git push origin "ddi-$build"
+          fi
