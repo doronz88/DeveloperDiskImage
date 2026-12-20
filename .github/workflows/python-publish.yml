@@ -33,6 +33,10 @@ jobs:
         # setuptools_scm derives the version from tags, so the full history must be present.
         fetch-depth: 0
         ref: ${{ inputs.ref || github.ref }}
+    - name: Drop DDI build tags
+      # `ddi-<build>` tags are not package versions. pyproject.toml tells setuptools_scm so, but a
+      # tag released before it did would otherwise be republished as e.g. version 27b52.
+      run: git tag -l 'ddi-*' | xargs -r git tag -d
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
