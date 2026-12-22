@@ -20,9 +20,9 @@
 			<key>Info</key>
 			<dict>
 				<key>BuildNumber</key>
-				<string>27A9269</string>
+				<string>27C47</string>
 				<key>BuildTrain</key>
-				<string>MeadowPop</string>
+				<string>MeadowC</string>
 				<key>DeviceClass</key>
 				<string>j105aap</string>
 				<key>FDRSupport</key>
@@ -64,8 +64,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					v02Cet7ajTL7Qx/ZnxgXWwQH4kYfK7SMwydu
-					kNQXFReVcEgYlV5FovVXtTRpweYe
+					PN9he4sm1vwqSEIFG52U7eZKfJvgOTaGWPfZ
+					S38eXV+WeVCcc4c9V1a7ke78lIkh
 					</data>
 					<key>Info</key>
 					<dict>
@@ -82,7 +82,7 @@
 						<key>IsiBootNonEssentialFirmware</key>
 						<false/>
 						<key>Path</key>
-						<string>Firmware/022-20907-115.dmg.trustcache</string>
+						<string>Firmware/022-22783-052.dmg.trustcache</string>
 						<key>Personalize</key>
 						<true/>
 						<key>RestoreRequestRules</key>
@@ -170,8 +170,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					jP42xtP2Q6Or+wykfobKbl4l7Qhd12gpGbhb
-					mapEGymKNhWs/Q/Wv0FuT0VlJUMf
+					uXZK5kp2eojPFid919UFMa0f4SOGPSfVN2ds
+					FtmCO8Igo7F88e6wnG3GXotlDLWp
 					</data>
 					<key>Info</key>
 					<dict>
@@ -188,7 +188,7 @@
 						<key>IsiBootNonEssentialFirmware</key>
 						<false/>
 						<key>Path</key>
-						<string>022-20907-115.dmg</string>
+						<string>022-22783-052.dmg</string>
 						<key>Personalize</key>
 						<true/>
 					</dict>
@@ -202,7 +202,7 @@
 			<string>1.0</string>
 			<key>UniqueBuildID</key>
 			<data>
-			eR9ikpA5Lsq/O0RAhSdBCi7K6js=
+			cqbLSkdttpENrJqHWw+IzTjCk44=
 			</data>
 		</dict>
 		<dict>
@@ -221,9 +221,9 @@
 			<key>Info</key>
 			<dict>
 				<key>BuildNumber</key>
-				<string>27A9269</string>
+				<string>27C47</string>
 				<key>BuildTrain</key>
-				<string>MeadowPop</string>
+				<string>MeadowC</string>
 				<key>DeviceClass</key>
 				<string>j255ap</string>
 				<key>FDRSupport</key>
@@ -267,8 +267,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					v02Cet7ajTL7Qx/ZnxgXWwQH4kYfK7SMwydu
-					kNQXFReVcEgYlV5FovVXtTRpweYe
+					PN9he4sm1vwqSEIFG52U7eZKfJvgOTaGWPfZ
+					S38eXV+WeVCcc4c9V1a7ke78lIkh
 					</data>
 					<key>Info</key>
 					<dict>
@@ -285,7 +285,7 @@
 						<key>IsiBootNonEssentialFirmware</key>
 						<false/>
 						<key>Path</key>
-						<string>Firmware/022-20907-115.dmg.trustcache</string>
+						<string>Firmware/022-22783-052.dmg.trustcache</string>
 						<key>Personalize</key>
 						<true/>
 						<key>RestoreRequestRules</key>
@@ -373,8 +373,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					jP42xtP2Q6Or+wykfobKbl4l7Qhd12gpGbhb
-					mapEGymKNhWs/Q/Wv0FuT0VlJUMf
+					uXZK5kp2eojPFid919UFMa0f4SOGPSfVN2ds
+					FtmCO8Igo7F88e6wnG3GXotlDLWp
 					</data>
 					<key>Info</key>
 					<dict>
@@ -391,7 +391,7 @@
 						<key>IsiBootNonEssentialFirmware</key>
 						<false/>
 						<key>Path</key>
-						<string>022-20907-115.dmg</string>
+						<string>022-22783-052.dmg</string>
 						<key>Personalize</key>
 						<true/>
 					</dict>
@@ -413,7 +413,7 @@
 			<string>1.0</string>
 			<key>UniqueBuildID</key>
 			<data>
-			K3P5SRfQ6fGhwnAYp1L2vFdQDzg=
+			HQedBiBtLji6ShZIotM7hTJWizE=
 			</data>
 		</dict>
 		<dict>
@@ -432,9 +432,9 @@
 			<key>Info</key>
 			<dict>
 				<key>BuildNumber</key>
-				<string>27A9269</string>
+				<string>27C47</string>
 				<key>BuildTrain</key>
-				<string>MeadowPop</string>
+				<string>MeadowC</string>
 				<key>DeviceClass</key>
 				<string>j305ap</string>
 				<key>FDRSupport</key>
@@ -478,8 +478,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					v02Cet7ajTL7Qx/ZnxgXWwQH4kYfK7SMwydu
-					kNQXFReVcEgYlV5FovVXtTRpweYe
+					PN9he4sm1vwqSEIFG52U7eZKfJvgOTaGWPfZ
+					S38eXV+WeVCcc4c9V1a7ke78lIkh
 					</data>
 					<key>Info</key>
 					<dict>
@@ -496,7 +496,7 @@
 						<key>IsiBootNonEssentialFirmware</key>
 						<false/>
 						<key>Path</key>
-						<string>Firmware/022-20907-115.dmg.trustcache</string>
+						<string>Firmware/022-22783-052.dmg.trustcache</string>
 						<key>Personalize</key>
 						<true/>
 						<key>RestoreRequestRules</key>
@@ -584,8 +584,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					jP42xtP2Q6Or+wykfobKbl4l7Qhd12gpGbhb
-					mapEGymKNhWs/Q/Wv0FuT0VlJUMf
+					uXZK5kp2eojPFid919UFMa0f4SOGPSfVN2ds
+					FtmCO8Igo7F88e6wnG3GXotlDLWp
 					</data>
 					<key>Info</key>
 					<dict>
@@ -602,7 +602,7 @@
 						<key>IsiBootNonEssentialFirmware</key>
 						<false/>
 						<key>Path</key>
-						<string>022-20907-115.dmg</string>
+						<string>022-22783-052.dmg</string>
 						<key>Personalize</key>
 						<true/>
 					</dict>
@@ -618,7 +618,7 @@
 			<string>1.0</string>
 			<key>UniqueBuildID</key>
 			<data>
-			7B0vz8I13zA8fRBUUJ8GtF2wvlw=
+			opWaOUv1Xw7JwJ8zR/5kNNi+RPE=
 			</data>
 		</dict>
 		<dict>
@@ -637,9 +637,9 @@
 			<key>Info</key>
 			<dict>
 				<key>BuildNumber</key>
-				<string>27A9269</string>
+				<string>27C47</string>
 				<key>BuildTrain</key>
-				<string>MeadowPop</string>
+				<string>MeadowC</string>
 				<key>DeviceClass</key>
 				<string>j42dap</string>
 				<key>FDRSupport</key>
@@ -681,7 +681,7 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					GEpGOYuUMMrPY5IJlYHBGdaTzP8=
+					vV63egtABJa9K98Sig474f4hdQU=
 					</data>
 					<key>Info</key>
 					<dict>
@@ -698,7 +698,7 @@
 						<key>IsiBootNonEssentialFirmware</key>
 						<false/>
 						<key>Path</key>
-						<string>Firmware/022-20907-115.dmg.trustcache</string>
+						<string>Firmware/022-22783-052.dmg.trustcache</string>
 						<key>Personalize</key>
 						<true/>
 						<key>RestoreRequestRules</key>
@@ -786,7 +786,7 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					R32yX0GffITK1igsOeFb4+Wo/68=
+					KFaAuQDWy1UZqpN776QElcTlosQ=
 					</data>
 					<key>Info</key>
 					<dict>
@@ -803,7 +803,7 @@
 						<key>IsiBootNonEssentialFirmware</key>
 						<false/>
 						<key>Path</key>
-						<string>022-20907-115.dmg</string>
+						<string>022-22783-052.dmg</string>
 						<key>Personalize</key>
 						<true/>
 					</dict>
@@ -817,7 +817,7 @@
 			<string>1.0</string>
 			<key>UniqueBuildID</key>
 			<data>
-			nArf/Sx4gvOPkndreQC/r3sBSi0=
+			vIyb9f92h+ZtnMsnptzgu+zS81I=
 			</data>
 		</dict>
 		<dict>
@@ -844,9 +844,9 @@
 			<key>Info</key>
 			<dict>
 				<key>BuildNumber</key>
-				<string>27A9269</string>
+				<string>27C47</string>
 				<key>BuildTrain</key>
-				<string>MeadowPop</string>
+				<string>MeadowC</string>
 				<key>DeviceClass</key>
 				<string>tvoscryptexap</string>
 				<key>FDRSupport</key>
@@ -888,8 +888,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					F3zHib13v8sFVsCZQZ+fOCdf6Kt0F9LD/jga
-					p6fkF1VNi7CbptomN6NX4w0fUIKL
+					63/pSdgG8unOJofZdftbfCFvCJTFOkr+kHfi
+					j8xr4+PbCcbdsH4lRIutZC3BuIeD
 					</data>
 					<key>Info</key>
 					<dict>
@@ -992,8 +992,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					vVePjqwZYIq3CDtl7+bkaIBT4U/Sbyi7F6a8
-					KxvkHIToPXYWRcWdPdOupdVgHnXO
+					hBKMZHMcDEZ7AVhtvGj1L/IysU5NJ9Wx5Czk
+					V+q/OudWbnk80fMuiVXNAUL7jlBS
 					</data>
 					<key>Info</key>
 					<dict>
@@ -1096,8 +1096,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					MtUqDctuOAQAKYnaa1Iqb7/v6PYHfiWtnZps
-					U+U7u1EZeCyaahQX5E/Kx4GqlOnb
+					YcrxTPp2syyg31f0MCeX3J2uDvjJ/B/r9w0G
+					9BYXJr1jvSFTX13bFob2zCUOmiIr
 					</data>
 					<key>Info</key>
 					<dict>
@@ -1200,8 +1200,8 @@
 				<dict>
 					<key>Digest</key>
 					<data>
-					SreapFgFJrIBsxBKl9Cxsx4BQV0rr0EraPJM
-					KMAE2/RETkVaV2rVMupJuP5IfOUj
+					qBYERrIbqlkuzQDUDZdM0+Si7rtU9CJM02Rc
+					V2Jw+Mh6YPostYl1pABxVnP4vF8p
 					</data>
 					<key>Info</key>
 					<dict>
@@ -1305,14 +1305,14 @@
 			<string>1.0</string>
 			<key>UniqueBuildID</key>
 			<data>
-			O4E+q97mkTocUaKMgDBnyP0yuhY=
+			HgpvKUCkQ7CVOIb6es08ZhA8zTI=
 			</data>
 		</dict>
 	</array>
 	<key>ManifestVersion</key>
 	<integer>0</integer>
 	<key>ProductBuildVersion</key>
-	<string>27A9269</string>
+	<string>27C47</string>
 	<key>ProductVersion</key>
 	<string>1.0</string>
 	<key>SupportedProductTypes</key>
