@@ -28,6 +28,10 @@ image inside: `~/Library/Developer/DeveloperDiskImages`.
 | `PersonalizedImages/Xcode_iOS_DDI_Personalized/` | the image mounter (`mounter auto-mount` on iOS 17.0 - 17.3.1 without an RSD tunnel, and released pymobiledevice3 versions) |
 | `PersonalizedImages/Xcode_iOS_DDI_Cryptex/` | `cryptexd` (`mounter auto-mount` from iOS 17.4 or over an RSD tunnel, and `cryptex auto-install`) |
 
+The same two directories are published for tvOS, watchOS and visionOS, as `Xcode_tvOS_DDI_*`,
+`Xcode_watchOS_DDI_*` and `Xcode_xrOS_DDI_*`. A device only accepts the image of its own platform: an
+Apple TV refuses the iOS cryptex even though Apple signs it.
+
 **Newer devices, such as the iPhone 18 series, can only use the Cryptex variant.** Every
 `PersonalizedDMG` build identity is tied to an `ApChipID`/`ApBoardID` pair, so it only covers the
 devices listed in the DDI's build manifest -- even Xcode 27.1's DDI stops at `iPhone18,5`. A device
@@ -91,7 +95,7 @@ cryptex directory usable as a drop-in `Restore` directory.
 dependencies, run it with [uv](https://docs.astral.sh/uv/):
 
 ```shell
-uv run --script update_ddi.py             # refresh every variant of the iOS DDI
+uv run --script update_ddi.py             # refresh every variant of every platform's DDI
 uv run --script update_ddi.py --dry-run   # report what would change, write nothing
 uv run --script update_ddi.py --platform tvOS --variant cryptex
 ```
@@ -146,7 +150,6 @@ from developer_disk_image.repo import CRYPTEX_IMAGE_PAYLOADS
 
 restore = Path('Xcode_iOS_DDI_Cryptex')
 restore.mkdir(parents=True, exist_ok=True)
-(restore / 'BuildManifest.plist').write_bytes(cryptex_disk_image.build_manifest)
 for field, name in CRYPTEX_IMAGE_PAYLOADS.items():
     (restore / name).write_bytes(getattr(cryptex_disk_image, field))
 ```

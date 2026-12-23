@@ -7,7 +7,7 @@
 macOS only -- it reads Xcode's own DDI bundle out of ``/Library/Developer``. The published result
 is plain files, so every other OS can consume them through :mod:`developer_disk_image.repo`.
 
-    uv run --script update_ddi.py                 # refresh every variant of the iOS DDI
+    uv run --script update_ddi.py                 # refresh every variant of every platform's DDI
     uv run --script update_ddi.py --dry-run       # report what would change, write nothing
     uv run --script update_ddi.py --platform tvOS --variant cryptex
 
@@ -279,7 +279,8 @@ def main() -> int:
                         help=f'where Xcode keeps its DDIs (default: {DEFAULT_SOURCE_ROOT})')
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parent,
                         help='repository root to update (default: this script\'s directory)')
-    parser.add_argument('--platform', default='iOS', choices=PLATFORMS, help='DDI platform (default: iOS)')
+    parser.add_argument('--platform', default='all', choices=('all',) + PLATFORMS,
+                        help='which DDI platform to publish (default: all)')
     parser.add_argument('--variant', default='all', choices=('all',) + tuple(VARIANTS),
                         help='which variant to publish (default: all)')
     parser.add_argument('--dry-run', action='store_true', help='report what would change, write nothing')
@@ -288,15 +289,17 @@ def main() -> int:
     if sys.platform != 'darwin':
         parser.error('this script reads a local Xcode installation, so it only runs on macOS')
 
+    platforms = PLATFORMS if args.platform == 'all' else (args.platform,)
     selected = list(VARIANTS.values()) if args.variant == 'all' else [VARIANTS[args.variant]]
 
     written = removed = 0
-    with restore_directory(args.source_root, args.platform) as restore:
-        print(f'Reading {args.platform} DDI from {restore}')
-        for variant in selected:
-            variant_written, variant_removed = update(args.repo, restore, args.platform, variant, args.dry_run)
-            written += variant_written
-            removed += variant_removed
+    for platform in platforms:
+        with restore_directory(args.source_root, platform) as restore:
+            print(f'Reading {platform} DDI from {restore}')
+            for variant in selected:
+                variant_written, variant_removed = update(args.repo, restore, platform, variant, args.dry_run)
+                written += variant_written
+                removed += variant_removed
 
     print(f'\n{"Would write" if args.dry_run else "Wrote"} {written} file(s), '
           f'{"would remove" if args.dry_run else "removed"} {removed}.')

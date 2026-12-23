@@ -1,6 +1,6 @@
 import dataclasses
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Dict, Mapping, Optional
 
 import requests
 
@@ -38,15 +38,21 @@ class CryptexImage:
     root_hash: bytes
 
 
-CRYPTEX_IMAGE_ROOT = 'PersonalizedImages/Xcode_iOS_DDI_Cryptex'
-
 #: Field of `CryptexImage` -> its published file name. Fixed, so the URLs stay predictable across
 #: releases; the published BuildManifest.plist is rewritten to declare these same names.
 CRYPTEX_IMAGE_PAYLOADS = {
+    'build_manifest': 'BuildManifest.plist',
     'image': 'Image.dmg',
     'trustcache': 'Image.dmg.trustcache',
     'cryptex_info': 'Image.dmg.cryptex_info',
     'root_hash': 'Image.dmg.root_hash',
+}
+
+#: The same for `PersonalizedImage`.
+PERSONALIZED_IMAGE_PAYLOADS = {
+    'image': 'Image.dmg',
+    'build_manifest': 'BuildManifest.plist',
+    'trustcache': 'Image.dmg.trustcache',
 }
 
 
@@ -79,27 +85,34 @@ class DeveloperDiskImageRepository:
 
         return DeveloperDiskImage(image=image, signature=signature)
 
-    def get_personalized_disk_image(self) -> PersonalizedImage:
-        image = self._get_blob('PersonalizedImages/Xcode_iOS_DDI_Personalized/Image.dmg')
-        build_manifest = self._get_blob('PersonalizedImages/Xcode_iOS_DDI_Personalized/BuildManifest.plist')
-        trustcache = self._get_blob(
-            'PersonalizedImages/Xcode_iOS_DDI_Personalized/Image.dmg.trustcache')
-        return PersonalizedImage(image=image, build_manifest=build_manifest, trustcache=trustcache)
+    def get_personalized_disk_image(self, platform: str = 'iOS') -> PersonalizedImage:
+        """Fetch the PersonalizedDMG assets, for mounting the DDI over the image mounter.
 
-    def get_cryptex_disk_image(self) -> CryptexImage:
+        :param platform: Xcode's name for the platform: ``iOS``, ``tvOS``, ``watchOS`` or ``xrOS`` (visionOS).
+        :raises DeveloperDiskImageException: if this revision does not publish them for `platform`.
+        """
+        return PersonalizedImage(**self._get_payloads(
+            f'PersonalizedImages/Xcode_{platform}_DDI_Personalized', PERSONALIZED_IMAGE_PAYLOADS))
+
+    def get_cryptex_disk_image(self, platform: str = 'iOS') -> CryptexImage:
         """Fetch the Cryptex1 DeveloperDiskImage assets, for installing the DDI over cryptexd.
 
         Writing these out under their published names reproduces a directory that cryptexd clients
         accept as-is, since the build manifest shipped alongside them declares those same names.
-        """
-        payloads = {'build_manifest': self._get_blob(f'{CRYPTEX_IMAGE_ROOT}/BuildManifest.plist')}
-        for field, name in CRYPTEX_IMAGE_PAYLOADS.items():
-            payloads[field] = self._get_blob(f'{CRYPTEX_IMAGE_ROOT}/{name}')
 
+        :param platform: Xcode's name for the platform: ``iOS``, ``tvOS``, ``watchOS`` or ``xrOS`` (visionOS).
+        :raises DeveloperDiskImageException: if this revision does not publish them for `platform`.
+        """
+        return CryptexImage(**self._get_payloads(
+            f'PersonalizedImages/Xcode_{platform}_DDI_Cryptex', CRYPTEX_IMAGE_PAYLOADS))
+
+    def _get_payloads(self, root: str, names: Mapping[str, str]) -> Dict[str, bytes]:
+        """Fetch every payload in `names` (field -> file name) from `root`, or raise if any is not published."""
+        payloads = {field: self._get_blob(f'{root}/{name}') for field, name in names.items()}
         missing = sorted(field for field, blob in payloads.items() if blob is None)
         if missing:
-            raise DeveloperDiskImageException(f'not published under {CRYPTEX_IMAGE_ROOT}: {", ".join(missing)}')
-        return CryptexImage(**payloads)
+            raise DeveloperDiskImageException(f'not published under {root}: {", ".join(missing)}')
+        return payloads
 
     def _get_blob(self, path: str) -> Optional[bytes]:
         """Fetch one payload, or ``None`` if this revision does not publish it."""

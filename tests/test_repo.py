@@ -3,8 +3,10 @@ import plistlib
 
 import pytest
 
-from developer_disk_image.exceptions import GithubRateLimitExceededError
+from developer_disk_image.exceptions import DeveloperDiskImageException, GithubRateLimitExceededError
 from developer_disk_image.repo import DEFAULT_REF, DeveloperDiskImageRepository
+
+PLATFORMS = ('iOS', 'tvOS', 'watchOS', 'xrOS')
 
 
 def repository() -> DeveloperDiskImageRepository:
@@ -25,16 +27,37 @@ def test_developer_disk_image():
 
 
 @pytest.mark.xfail(raises=GithubRateLimitExceededError)
-def test_personalized_disk_image():
-    repo = repository()
-    assert repo.get_personalized_disk_image() is not None
+@pytest.mark.parametrize('platform', PLATFORMS)
+def test_personalized_disk_image(platform):
+    personalized = repository().get_personalized_disk_image(platform)
+    identities = plistlib.loads(personalized.build_manifest)['BuildIdentities']
+    assert any('PersonalizedDMG' in identity['Manifest'] for identity in identities)
+    assert personalized.image and personalized.trustcache
 
 
 @pytest.mark.xfail(raises=GithubRateLimitExceededError)
-def test_cryptex_disk_image():
-    cryptex_disk_image = repository().get_cryptex_disk_image()
+def test_unpublished_platform():
+    with pytest.raises(DeveloperDiskImageException, match='Xcode_beOS_DDI_Cryptex'):
+        repository().get_cryptex_disk_image('beOS')
+
+
+@pytest.mark.xfail(raises=GithubRateLimitExceededError)
+def test_every_platform_is_of_the_same_build():
+    """One `ddi-<build>` tag covers every platform, so none may be left behind by an update."""
+    repo = repository()
+    builds = {platform: plistlib.loads(repo.get_cryptex_disk_image(platform).build_manifest)['ProductBuildVersion']
+              for platform in PLATFORMS}
+    assert len(set(builds.values())) == 1, builds
+
+
+@pytest.mark.xfail(raises=GithubRateLimitExceededError)
+@pytest.mark.parametrize('platform', PLATFORMS)
+def test_cryptex_disk_image(platform):
+    cryptex_disk_image = repository().get_cryptex_disk_image(platform)
     info = plistlib.loads(cryptex_disk_image.cryptex_info)
-    assert info['CFBundleIdentifier'] == 'com.apple.MobileAsset.DDI'
+    # watchOS names its cryptex differently from every other platform
+    expected = 'com.apple.dt.developer-cryptex' if platform == 'watchOS' else 'com.apple.MobileAsset.DDI'
+    assert info['CFBundleIdentifier'] == expected
     assert info['RequiredMountPath'] == '/System/Developer'
     assert cryptex_disk_image.image and cryptex_disk_image.trustcache and cryptex_disk_image.root_hash
 
